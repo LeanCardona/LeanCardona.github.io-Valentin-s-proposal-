@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi Valentine?</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff5f8f, #ff9ecb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(16px);
+    padding: 30px 22px;
+    border-radius: 28px;
+    max-width: 420px;
+    width: 92%;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+    animation: fadeIn 1.5s ease;
+}
+
+img.main {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #fff;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+p {
+    color: #fff;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 16px 34px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yes {
+    background: #ff2e63;
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(255,46,99,0.6);
+}
+
+#yes:hover {
+    transform: scale(1.15);
+}
+
+#no {
+    background: #fff;
+    color: #ff2e63;
+    font-weight: bold;
+}
+
+#message {
+    margin-top: 25px;
+    font-size: 22px;
+    color: #fff;
+    animation: fadeIn 0.8s ease;
+}
+
+/* PANTALLA SÍ */
+.big-love {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #ff2e63, #ff5f8f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    animation: fadeIn 1s ease;
+}
+
+.big-love-content {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 25px;
+    max-width: 90%;
+    text-align: center;
+}
+
+.big-love-content img {
+    width: 220px;
+    max-width: 80vw;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    animation: fadeIn 1.2s ease;
+}
+
+.big-love-content h2 {
+    color: #fff;
+    font-size: 32px;
+    line-height: 1.4;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* CORAZONES */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 18px;
+    animation: floatUp linear forwards;
+    opacity: 0.9;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-100vh) scale(1.6); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 24px; }
+    img.main { width: 150px; height: 150px; }
+    button { font-size: 16px; padding: 14px 28px; }
+}
+#startScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff2e63, #ff7eb3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 10000;
+    text-align: center;
+    cursor: pointer;
+}
+
+#startScreen h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    animation: heartbeat 1.5s infinite;
+}
+
+#startScreen p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* START FADE */
+.fade-out{
+    animation:fadeOut .8s forwards;
+}
+@keyframes fadeOut{
+    to{opacity:0; transform:scale(.95);}
+}
+
+/* 💖 OVERLAY SÍ */
+.big-love{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff2e63,#ff8fab);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    animation:fadeIn 1s ease;
+}
+
+.big-love-content{
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);
+    padding:28px;
+    border-radius:28px;
+    text-align:center;
+    max-width:90%;
+    box-shadow:0 30px 60px rgba(0,0,0,.3);
+    animation:pop 1s ease;
+}
+
+.big-love-content img{
+    width:220px;
+    max-width:80vw;
+    border-radius:22px;
+    margin-bottom:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.big-love-content h2{
+    color:white;
+    font-size:1.6em;
+    line-height:1.4;
+    animation:heartbeat 1.6s infinite;
+}
+
+/* MENSAJES NO */
+#message.pop{
+    animation:pop .4s ease;
+}
+
+/* CONFETI */
+.confetti{
+    position:fixed;
+    top:-10px;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--c);
+    animation:fall linear forwards;
+}
+.confetti{
+    --c: #fff;
+}
+.confetti:nth-child(2n){
+    --c:#ff2e63;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes pop{
+    0%{transform:scale(.6);opacity:0}
+    100%{transform:scale(1);opacity:1}
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+}
+/* 💖 TEXTO DEL SÍ – NIVEL CARTA DE AMOR */
+.big-love-content h2{
+    font-size:1.7em;
+    font-weight:500;
+    line-height:1.6;
+    color:#fff;
+    text-shadow:
+        0 0 10px rgba(255,255,255,.4),
+        0 0 25px rgba(255,105,180,.6);
+    animation:softGlow 3s ease-in-out infinite;
+    white-space:pre-line;
+    letter-spacing:.5px;
+}
+
+/* brillo suave */
+@keyframes softGlow{
+    0%,100%{
+        text-shadow:
+            0 0 8px rgba(255,255,255,.4),
+            0 0 20px rgba(255,105,180,.5);
+    }
+    50%{
+        text-shadow:
+            0 0 14px rgba(255,255,255,.8),
+            0 0 35px rgba(255,105,180,.9);
+    }
+}
+
+/* entrada suave */
+.big-love-content{
+    animation:floatIn 1.2s ease;
+}
+
+@keyframes floatIn{
+    from{
+        opacity:0;
+        transform:translateY(30px) scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+<div id="startScreen">
+    <h2>Toca para comenzar 💖</h2>
+    <p>Hay algo bonito esperándote…</p>
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <img src="amor.jpeg" alt="Mi amor" class="main">
+    <h1>Jennitademivida 💖</h1>
+    <p>
+        Yo nunca sentí esto antes. Estoy exactamente donde quiero estar.  
+        <br><br>
+        ¿Quieres ser mi Valentine? 🌹
+    </p>
+
+    <div class="buttons">
+        <button id="yes">Sí 💘</button>
+        <button id="no">No 😢</button>
+    </div>
+
+    <div id="message"></div>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const startScreen = document.getElementById("startScreen");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const messageBox = document.getElementById("message");
+
+/* ▶️ START + FADE IN MUSICAL */
+startScreen.addEventListener("click", () => {
+    startScreen.classList.add("fade-out");
+
+    setTimeout(() => {
+        startScreen.style.display = "none";
+    }, 800);
+
+    music.volume = 0;
+    music.play();
+
+    let v = 0;
+    const fade = setInterval(() => {
+        v += 0.015;
+        music.volume = Math.min(v, 0.85);
+        if (v >= 0.85) clearInterval(fade);
+    }, 200);
+});
+
+/* ❤️ CORAZONES SUAVES (SIN LAG) */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💖","💘","💕"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+    heart.style.fontSize = (14 + Math.random() * 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 9000);
+}, 450);
+
+yesBtn.onclick = () => {
+    navigator.vibrate?.([200,120,200,120,300]);
+
+    // subir música suave
+    let v = music.volume;
+    const up = setInterval(() => {
+        v += 0.02;
+        music.volume = Math.min(v, 1);
+        if (v >= 1) clearInterval(up);
+    }, 150);
+
+    const text = `
+Hoy, mañana y siempre…
+te elijo a ti 💖
+
+Gracias por decir que sí mi jennitademivida, TE AMOOO💍🌹
+`;
+
+    const love = document.createElement("div");
+    love.className = "big-love";
+    love.innerHTML = `
+        <div class="big-love-content">
+            <img src="day.jpeg" alt="Nuestro amor">
+            <h2 id="loveText"></h2>
+        </div>
+    `;
+    document.body.appendChild(love);
+
+    typeWriter(document.getElementById("loveText"), text);
+    confetti();
+};
+
+/* ✨ EFECTO MÁQUINA DE ESCRIBIR ROMÁNTICA */
+function typeWriter(element, text) {
+    element.innerHTML = "";
+    let i = 0;
+
+    const interval = setInterval(() => {
+        element.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+    }, 55);
+}
+
+/* 😢 BOTÓN NO – INFINITO */
+const noMessages = [
+    "¿Y si este amor sí vale la pena? 🥺",
+    "No es solo una pregunta, es un sentimiento 💭",
+    "Prometo cuidarte bonito 💕",
+    "Mi corazón no sabe rendirse ❤️",
+    "No te pido para siempre, solo intentar 🌹",
+    "Aquí sigo, porque tú vales la pena ✨",
+    "El amor también necesita valentía 💘",
+    "Sigo esperando con ilusión 💖",
+    "No me rindo, porque lo nuestro podría ser increíble 🌙",
+    "¿Segura? 🥺",
+    "Piénsalo otra vez 💔",
+    "Mi corazón no se rinde 💕",
+    "¿Y si intentamos? 🥹",
+    "El amor insiste 💖"
+];
+
+noBtn.onclick = () => {
+    const msg = noMessages[Math.floor(Math.random() * noMessages.length)];
+    messageBox.innerHTML = msg;
+    messageBox.classList.remove("pop");
+    void messageBox.offsetWidth; // reflow
+    messageBox.classList.add("pop");
+};
+
+/* 🎉 CONFETI ROMÁNTICO */
+function confetti() {
+    for (let i = 0; i < 150; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.animationDuration = (2.5 + Math.random()) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+}
+</script>
+</body>
+</html>
